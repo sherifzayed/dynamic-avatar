@@ -28,3 +28,5 @@ html, body, #root { margin: 0; height: 100%; background: var(--bg); }
   .layout { grid-template-columns: 1fr; grid-template-rows: 60vh auto; }
   .panel { border-left: 0; border-top: 1px solid var(--border); padding: 16px; }
 }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 14px; cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }

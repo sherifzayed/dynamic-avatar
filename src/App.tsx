@@ -3,10 +3,12 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useState } from "react";
 import { Mannequin } from "./Mannequin";
 import { MeasurementPanel } from "./MeasurementPanel";
+import { Thobe } from "./Thobe";
 import { DEFAULT_MEASUREMENTS, type Measurements } from "./measurements";
 
 export default function App() {
   const [measurements, setMeasurements] = useState<Measurements>(DEFAULT_MEASUREMENTS);
+  const [showThobe, setShowThobe] = useState(true);
 
   return (
     <div className="layout">
@@ -18,12 +20,18 @@ export default function App() {
           <directionalLight position={[-3, 2, -2]} intensity={0.6} />
           <Suspense fallback={null}>
             <Mannequin measurements={measurements} />
+            {showThobe && <Thobe measurements={measurements} />}
           </Suspense>
           <ContactShadows position={[0, 0.001, 0]} opacity={0.35} scale={3} blur={2.5} far={2} />
           <OrbitControls target={[0, 0.95, 0]} minDistance={1.2} maxDistance={6} enablePan={false} />
         </Canvas>
       </div>
-      <MeasurementPanel values={measurements} onChange={setMeasurements} />
+      <MeasurementPanel
+        values={measurements}
+        onChange={setMeasurements}
+        showThobe={showThobe}
+        onShowThobeChange={setShowThobe}
+      />
     </div>
   );
 }

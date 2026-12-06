@@ -25,11 +25,11 @@ export interface MeasurementSpec {
 }
 
 export const MEASUREMENTS: MeasurementSpec[] = [
-  { key: "height", label: "Height", hint: "Top of head to sole", baseCm: 174.77, cmPerUnit: 14.35, minWeight: -1.5, maxWeight: 2, minCm: 155, maxCm: 200 },
+  { key: "height", label: "Height", hint: "Top of head to the floor", baseCm: 182.07, cmPerUnit: 9.176, minWeight: -3, maxWeight: 2.5, minCm: 155, maxCm: 200 },
   { key: "shoulders", label: "Shoulders", hint: "Width across the shoulders", baseCm: 45.74, cmPerUnit: 7.889, minWeight: -2, maxWeight: 2, minCm: 35, maxCm: 58 },
-  { key: "bust", label: "Bust", hint: "Around the fullest part of the chest", baseCm: 81.16, cmPerUnit: 16.051, minWeight: -1.2, maxWeight: 2.2, minCm: 65, maxCm: 114 },
-  { key: "waist", label: "Waist", hint: "Around the narrowest part", baseCm: 60.84, cmPerUnit: 14.999, minWeight: -0.8, maxWeight: 3, minCm: 50, maxCm: 105 },
-  { key: "hips", label: "Hips", hint: "Around the fullest part of the hips", baseCm: 96.4, cmPerUnit: 22.0, minWeight: -1.1, maxWeight: 2.1, minCm: 75, maxCm: 140 },
+  { key: "bust", label: "Bust", hint: "Around the fullest part of the chest", baseCm: 81.16, cmPerUnit: 16.092, minWeight: -1.2, maxWeight: 2.2, minCm: 65, maxCm: 114 },
+  { key: "waist", label: "Waist", hint: "Around the narrowest part", baseCm: 60.84, cmPerUnit: 14.799, minWeight: -0.8, maxWeight: 3, minCm: 50, maxCm: 105 },
+  { key: "hips", label: "Hips", hint: "Around the fullest part of the hips", baseCm: 96.4, cmPerUnit: 21.992, minWeight: -1.1, maxWeight: 2.1, minCm: 75, maxCm: 140 },
 ];
 
 export type Measurements = Record<MeasurementKey, number>;
@@ -43,7 +43,7 @@ export const PRESETS: { name: string; values: Measurements }[] = [
   { name: "Petite", values: { height: 158, shoulders: 40, bust: 82, waist: 66, hips: 92 } },
   { name: "Medium", values: { height: 165, shoulders: 42, bust: 92, waist: 76, hips: 102 } },
   { name: "Large", values: { height: 168, shoulders: 44, bust: 106, waist: 92, hips: 118 } },
-  { name: "Tall", values: { height: 182, shoulders: 46, bust: 86, waist: 66, hips: 98 } },
+  { name: "Tall", values: { height: 185, shoulders: 46, bust: 86, waist: 66, hips: 98 } },
 ];
 
 const specByKey = Object.fromEntries(MEASUREMENTS.map((m) => [m.key, m])) as Record<MeasurementKey, MeasurementSpec>;
@@ -51,10 +51,12 @@ const specByKey = Object.fromEntries(MEASUREMENTS.map((m) => [m.key, m])) as Rec
 /**
  * Side effects between morph targets, measured in Blender: CROSS[key][m] is how
  * many cm one unit of `key` adds to measurement `m` (besides its own cmPerUnit).
- * The waist shape also thickens the upper arms, which widens the shoulders.
+ * The waist shape also thickens the upper arms, which widens the shoulders,
+ * and a longer spine slightly loosens the bust line.
  */
 const CROSS: Partial<Record<MeasurementKey, Partial<Record<MeasurementKey, number>>>> = {
-  bust: { waist: 0.277 },
+  height: { bust: -0.247 },
+  bust: { waist: 0.278 },
   waist: { shoulders: 2.414, bust: 0.043, hips: 0.053 },
   hips: { waist: 0.045 },
 };
