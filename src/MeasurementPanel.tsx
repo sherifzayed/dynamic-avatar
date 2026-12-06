@@ -3,9 +3,11 @@ import { MEASUREMENTS, PRESETS, type MeasurementKey, type Measurements } from ".
 interface Props {
   values: Measurements;
   onChange: (next: Measurements) => void;
+  showThobe: boolean;
+  onShowThobeChange: (show: boolean) => void;
 }
 
-export function MeasurementPanel({ values, onChange }: Props) {
+export function MeasurementPanel({ values, onChange, showThobe, onShowThobeChange }: Props) {
   const set = (key: MeasurementKey, raw: number) => {
     const spec = MEASUREMENTS.find((m) => m.key === key)!;
     if (Number.isNaN(raw)) return;
@@ -17,6 +19,11 @@ export function MeasurementPanel({ values, onChange }: Props) {
     <aside className="panel">
       <h1>Avatar measurements</h1>
       <p className="sub">All values in centimetres.</p>
+
+      <label className="toggle">
+        <input type="checkbox" checked={showThobe} onChange={(e) => onShowThobeChange(e.currentTarget.checked)} />
+        Show thobe
+      </label>
 
       <div className="presets">
         {PRESETS.map((p) => (

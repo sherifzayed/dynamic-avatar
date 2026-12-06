@@ -16,3 +16,13 @@ Object Properties > Custom Properties. Drivers turn each value into a shape key 
 2. Update the driver Generator coefficients and `src/measurements.ts` (`baseCm`, `cmPerUnit`).
 3. Export: File > Export > glTF (.glb), selection = `Avatar`, `mannequin_rig`, `mannequin_body`, `head_egg`,
    with Shape Keys and Skinning on and Animation off. Replace `public/mannequin.glb`.
+
+## Joint-aware height and the fitted thobe (headless Blender)
+
+These run with Blender's Python module (`pip install bpy`) or inside Blender, with this folder on `sys.path`:
+
+- `avatar_lib.py`: segment-based height (lengthens bones between joints), joint mask for girth shapes, measuring and rendering helpers.
+- `build_height.py`: rebuilds the `height` key on the body and head, applies the joint mask to bust/waist/hips, and writes the calibration (base cm and cm per unit, including cross effects) used in `src/measurements.ts`.
+- `fit_thobe_first_pass.py` then `fit_thobe.py`: transfer the body's shape keys onto an imported thobe and relax collisions.
+
+In the .blend, the thobe's shape keys are driven by the same `Avatar` custom properties as the body.
